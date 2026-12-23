@@ -1,0 +1,19 @@
+$ python -E -B -S -X utf8 -X pycache_prefix=runs/20261223T092216-020514Z/.pycache check.py after extended
+version=after suite=extended selector=dispatch.next_task
+test_oldest (test_dispatch.DispatchTests.test_oldest) ... ok
+RESULT {"actual": "T01", "case": "oldest", "expected": "T01", "inputs": ["T01", "T02"], "status": "PASS"}
+test_priority (test_dispatch.DispatchTests.test_priority) ... ok
+RESULT {"actual": "T02", "case": "priority", "expected": "T02", "inputs": ["T01", "T02"], "status": "PASS"}
+test_archive (test_dispatch.DispatchTests.test_archive) ... ok
+RESULT {"actual": "T01", "case": "archive", "expected": "T01", "inputs": ["T00", "T01"], "status": "PASS"}
+test_all_archived (test_dispatch.DispatchTests.test_all_archived) ... ok
+RESULT {"actual": null, "case": "all_archived", "expected": null, "inputs": ["T00"], "status": "PASS"}
+test_empty (test_dispatch.DispatchTests.test_empty) ... ok
+RESULT {"actual": null, "case": "empty", "expected": null, "inputs": [], "status": "PASS"}
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+
+exit=0

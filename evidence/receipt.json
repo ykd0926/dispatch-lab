@@ -1,0 +1,186 @@
+{
+  "time_utc": "2026-12-23T09:22:16.020514+00:00",
+  "python": "3.11.9",
+  "os": "Windows",
+  "stages": [
+    {
+      "command": "python -E -B -S -X utf8 -X pycache_prefix=runs/20261223T092216-020514Z/.pycache check.py before original",
+      "exit": 0,
+      "log": "01-original.log",
+      "name": "01-original",
+      "version": "before",
+      "suite": "original",
+      "expected_exit": 0,
+      "reproduced": true,
+      "results": [
+        {
+          "actual": "T01",
+          "case": "oldest",
+          "expected": "T01",
+          "inputs": [
+            "T01",
+            "T02"
+          ],
+          "status": "PASS"
+        },
+        {
+          "actual": "T02",
+          "case": "priority",
+          "expected": "T02",
+          "inputs": [
+            "T01",
+            "T02"
+          ],
+          "status": "PASS"
+        },
+        {
+          "actual": "T01",
+          "case": "archive",
+          "expected": "T01",
+          "inputs": [
+            "T00",
+            "T01"
+          ],
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "command": "python -E -B -S -X utf8 -X pycache_prefix=runs/20261223T092216-020514Z/.pycache check.py before extended",
+      "exit": 1,
+      "log": "02-boundaries.log",
+      "name": "02-boundaries",
+      "version": "before",
+      "suite": "extended",
+      "expected_exit": 1,
+      "reproduced": true,
+      "results": [
+        {
+          "actual": "T01",
+          "case": "oldest",
+          "expected": "T01",
+          "inputs": [
+            "T01",
+            "T02"
+          ],
+          "status": "PASS"
+        },
+        {
+          "actual": "T02",
+          "case": "priority",
+          "expected": "T02",
+          "inputs": [
+            "T01",
+            "T02"
+          ],
+          "status": "PASS"
+        },
+        {
+          "actual": "T01",
+          "case": "archive",
+          "expected": "T01",
+          "inputs": [
+            "T00",
+            "T01"
+          ],
+          "status": "PASS"
+        },
+        {
+          "actual": "ValueError",
+          "case": "all_archived",
+          "expected": null,
+          "inputs": [
+            "T00"
+          ],
+          "message": "min() arg is an empty sequence",
+          "status": "ERROR"
+        },
+        {
+          "actual": "ValueError",
+          "case": "empty",
+          "expected": null,
+          "inputs": [],
+          "message": "min() arg is an empty sequence",
+          "status": "ERROR"
+        }
+      ]
+    },
+    {
+      "command": "python -E -B -S -X utf8 -X pycache_prefix=runs/20261223T092216-020514Z/.pycache check.py after extended",
+      "exit": 0,
+      "log": "03-fixed.log",
+      "name": "03-fixed",
+      "version": "after",
+      "suite": "extended",
+      "expected_exit": 0,
+      "reproduced": true,
+      "results": [
+        {
+          "actual": "T01",
+          "case": "oldest",
+          "expected": "T01",
+          "inputs": [
+            "T01",
+            "T02"
+          ],
+          "status": "PASS"
+        },
+        {
+          "actual": "T02",
+          "case": "priority",
+          "expected": "T02",
+          "inputs": [
+            "T01",
+            "T02"
+          ],
+          "status": "PASS"
+        },
+        {
+          "actual": "T01",
+          "case": "archive",
+          "expected": "T01",
+          "inputs": [
+            "T00",
+            "T01"
+          ],
+          "status": "PASS"
+        },
+        {
+          "actual": null,
+          "case": "all_archived",
+          "expected": null,
+          "inputs": [
+            "T00"
+          ],
+          "status": "PASS"
+        },
+        {
+          "actual": null,
+          "case": "empty",
+          "expected": null,
+          "inputs": [],
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "additional": {
+    "command": "python -E -B -S -X utf8 -X pycache_prefix=runs/20261223T092216-020514Z/.pycache -m unittest -v test_usage",
+    "exit": 0,
+    "log": "04-usage.log",
+    "reproduced": true
+  },
+  "sha256": {
+    "board.py": "3609ea8d28c2be9b1f8cc5edc4b040168364dafe9fe154454fc10ac8a783478e",
+    "before/__init__.py": "a5482d032ac27c2778c7f8c07188ffd753d52dbc46fb4b2591725ed218d32483",
+    "before/dispatch.py": "6f6730d17a746b65ad974126b213107ef1a9c0c5241cdcd74c48ae8ac4638dae",
+    "dispatch.py": "f2a4e2b1e08832a508301fef021cc812c30e5d07164569839593fb025e9a3c6a",
+    "cases.py": "da52454dfec6363bb155ed6bebc77cbaba5b78c1f791be9b5fea423dcce39ea0",
+    "demo.py": "88189849f767e619e4481ed25f6512425edef9ca3d17760fbbf660600405f969",
+    "test_dispatch.py": "526bfc2353114526f56cc8885c5d5e5c7b56c1b06e0c72c056b816f35216dc97",
+    "test_usage.py": "11d66c673facce384f735d36e68c1df97a75b329f13501ecf0290cfe40d28dc3",
+    "check.py": "65be7d1307c92b377b155eea89b4814a4ceb1334320318a7d3ccb697cd813c51",
+    "reproduce.py": "2402d33d574910a05dd81d2b2a3d161e137464074f659bc79e6a8149662ce042"
+  },
+  "ok": true
+}

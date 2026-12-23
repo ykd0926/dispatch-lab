@@ -1,0 +1,47 @@
+$ python -E -B -S -X utf8 -X pycache_prefix=runs/20261223T092216-020514Z/.pycache check.py before extended
+version=before suite=extended selector=before.dispatch.next_task
+test_oldest (test_dispatch.DispatchTests.test_oldest) ... ok
+RESULT {"actual": "T01", "case": "oldest", "expected": "T01", "inputs": ["T01", "T02"], "status": "PASS"}
+test_priority (test_dispatch.DispatchTests.test_priority) ... ok
+RESULT {"actual": "T02", "case": "priority", "expected": "T02", "inputs": ["T01", "T02"], "status": "PASS"}
+test_archive (test_dispatch.DispatchTests.test_archive) ... ok
+RESULT {"actual": "T01", "case": "archive", "expected": "T01", "inputs": ["T00", "T01"], "status": "PASS"}
+test_all_archived (test_dispatch.DispatchTests.test_all_archived) ... ERROR
+RESULT {"actual": "ValueError", "case": "all_archived", "expected": null, "inputs": ["T00"], "message": "min() arg is an empty sequence", "status": "ERROR"}
+test_empty (test_dispatch.DispatchTests.test_empty) ... ERROR
+RESULT {"actual": "ValueError", "case": "empty", "expected": null, "inputs": [], "message": "min() arg is an empty sequence", "status": "ERROR"}
+
+======================================================================
+ERROR: test_all_archived (test_dispatch.DispatchTests.test_all_archived)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\test_dispatch.py", line 44, in test_all_archived
+    self.check_next(None)
+  File ".\test_dispatch.py", line 25, in check_next
+    chosen = self.select(self.rows)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File ".\before\dispatch.py", line 4, in next_task
+    return min(active(rows), key=lambda r: r.created)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() arg is an empty sequence
+
+======================================================================
+ERROR: test_empty (test_dispatch.DispatchTests.test_empty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\test_dispatch.py", line 47, in test_empty
+    self.check_next(None)
+  File ".\test_dispatch.py", line 25, in check_next
+    chosen = self.select(self.rows)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File ".\before\dispatch.py", line 4, in next_task
+    return min(active(rows), key=lambda r: r.created)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() arg is an empty sequence
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (errors=2)
+
+exit=1

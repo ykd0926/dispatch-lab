@@ -1,0 +1,15 @@
+$ python -E -B -S -X utf8 -X pycache_prefix=runs/20261223T092216-020514Z/.pycache check.py before original
+version=before suite=original selector=before.dispatch.next_task
+test_oldest (test_dispatch.DispatchTests.test_oldest) ... ok
+RESULT {"actual": "T01", "case": "oldest", "expected": "T01", "inputs": ["T01", "T02"], "status": "PASS"}
+test_priority (test_dispatch.DispatchTests.test_priority) ... ok
+RESULT {"actual": "T02", "case": "priority", "expected": "T02", "inputs": ["T01", "T02"], "status": "PASS"}
+test_archive (test_dispatch.DispatchTests.test_archive) ... ok
+RESULT {"actual": "T01", "case": "archive", "expected": "T01", "inputs": ["T00", "T01"], "status": "PASS"}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+
+exit=0

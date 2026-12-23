@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>派单实验室 · 三项测试全过，空队列却报错 | 杨凯迪（Cody）</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142a32;--mute:#52676e;--line:#d5dfdf;--paper:#f6f8f6;--deep:#112c36;--orange:#a03f1e;--jade:#006958;--lime:#b5f694;--mono:Consolas,"SFMono-Regular",monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}
+main,header,footer{max-width:1090px;width:92%;margin:auto}
+header,footer,.flex,.headrow{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:26px 0 20px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.brand{display:flex;gap:11px;align-items:center;font:700 15px var(--mono);letter-spacing:.08em;color:var(--ink)}
+.brand svg{width:32px;height:32px}
+a{color:var(--jade);text-decoration-thickness:1px;text-underline-offset:4px}
+h1,h2,h3,p,pre{margin:0}
+h1{font-size:clamp(29px,4.35vw,50px);line-height:1.27;letter-spacing:-.035em}
+h2{font-size:clamp(21px,3vw,27px);line-height:1.4;letter-spacing:-.02em}
+h3{font-size:18px}
+.lead{padding:31px 0 22px}
+.lead p{margin:13px 0 0;color:var(--mute);max-width:50em;font-size:16px}
+code,pre,.mono{font-family:var(--mono)}
+p code{background:#e6edeb;color:#1b5049;padding:2px 5px;border-radius:4px}
+.rail{display:grid;grid-template-columns:repeat(3,1fr);background:var(--deep);color:white;border-radius:16px;overflow:hidden}
+.rail section{padding:21px 26px 19px;position:relative;border-left:1px solid #39535c}
+.rail section:first-child{border:none}
+.rail small{font:14px var(--mono);color:#c1d4d6}
+.rail b{font-weight:600;font-size:16px;color:#eff5f3}
+.rail .score{font:700 40px/1.18 var(--mono);color:var(--lime);letter-spacing:-.05em;margin:9px 0}
+.score em{font:500 25px var(--mono);color:#c8d9d9;letter-spacing:0}
+.score span{font:500 14px "Microsoft YaHei",sans-serif;letter-spacing:0;margin-left:14px}
+.rail section:nth-child(2) .score{color:#ffb89e}
+.rail .desc{font-size:13px;color:#c2d4d7}
+.headrow{margin:34px 0 15px}
+.dim{color:var(--mute);font-size:14px}
+.lab{display:grid;grid-template-columns:32% 1fr;border-radius:15px;background:white;border:1px solid var(--line);overflow:hidden;position:relative}
+.lab input{width:1px;height:1px;opacity:0;position:absolute}
+nav{border-right:1px solid var(--line);background:#f0f4f2;padding:10px;display:grid;gap:4px}
+label{border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:13px;padding:12px 15px;border:1px solid transparent;font-size:15px;min-height:53px}
+label:hover{background:#e5edea}
+label span{color:var(--mute);font:14px var(--mono)}
+label b{white-space:nowrap;font-weight:550}
+label em{font-size:11px;color:var(--orange);font-weight:600;font-style:normal}
+label i{margin-left:auto;font:20px var(--mono);opacity:0}
+.scene{display:none;min-width:0;padding:22px 28px}
+.scene .copy{margin:8px 0 14px;color:#41575d;font-size:15px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:var(--mute);font:13px var(--mono)}
+.flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 15px;background:#f2f5f6;border-radius:8px;font-size:14px;color:var(--mute)}
+.flow b{font:600 16px var(--mono);color:var(--ink)}
+.flow i{font-style:normal;color:#6d8788}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0 10px}
+.pair div{padding:11px 14px;border-radius:9px;background:#e8f5ee;color:var(--jade)}
+.pair .bad{background:#fff0e9;color:var(--orange)}
+.pair small{font-size:13px;display:block}
+.pair strong{display:block;font:700 23px/1.5 var(--mono)}
+.scene .note{font-size:14px;overflow-wrap:anywhere}
+.footnote{margin:12px 0 30px;color:var(--mute);font-size:13px}
+.change{padding:23px 25px;background:white;border:1px solid var(--line);border-radius:15px}
+pre{font-size:14px;line-height:1.65;overflow:auto;tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere}
+.change pre{padding:7px 12px;background:#fff0e9;border-radius:5px;color:#853113;margin-top:14px}
+.change pre+pre{background:#e8f5ee;color:#005644;margin-top:5px}
+.change p{margin:14px 0 0;font-size:15px}
+.cmd{display:inline-block;background:var(--deep);color:#d2ffbf;border-radius:7px;padding:6px 13px;font:15px/1.5 var(--mono)}
+details{border-bottom:1px solid var(--line);background:white}
+details:first-of-type{border-radius:10px 10px 0 0}
+summary{cursor:pointer;padding:15px 20px;font-size:15px}
+summary span{float:right;font:14px/1.7 var(--mono);color:var(--mute)}
+details pre{color:#def2ed;background:#112c36;padding:20px}
+summary:focus-visible{outline:2px solid var(--jade)}
+footer{border-top:1px solid var(--line);margin:38px auto 0;padding:22px 0 38px;font-size:14px;color:var(--mute)}
+footer strong{color:var(--ink)}
+@media(max-width:860px){
+.lab{grid-template-columns:1fr}
+nav{grid-template-columns:repeat(3,1fr);border:0}
+label{gap:7px;font-size:14px;padding:10px 8px;min-height:44px}
+label i{display:none}
+.rail section{padding:15px}
+.rail .score{font-size:34px}
+}
+@media(max-width:650px){
+header{gap:5px;padding:16px 0 12px}
+.lead{padding:22px 0 16px}
+.lead p,.scene .copy,.change p{font-size:14px}
+.rail{grid-template-columns:1fr}
+.rail section{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;padding:10px 15px;border:0;border-top:1px solid #39535c}
+.rail .desc{grid-column:1}
+.rail .score{grid-column:2;grid-row:1/3;font-size:28px}
+.rail .score span{display:block;font-size:12px;margin:3px 0 0;text-align:right}
+.score em{font-size:21px}
+.rail b{font-size:15px}
+nav{grid-template-columns:repeat(2,1fr);padding:7px}
+label em{display:none}
+.scene,.change{padding:15px}
+.flow{gap:6px;font-size:13px}
+.flow b{font-size:14px}
+.headrow{margin:24px 0 12px;gap:7px}
+.pair div{padding:10px}
+.pair strong{font-size:19px}
+summary{font-size:14px;padding:14px 10px}
+summary span{font-size:12px}
+}
+@media print{body{background:white;font-size:11pt}main,footer,header{width:100%}.rail,.pair,.change{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav{display:none}.lab{display:block}.scene{display:block!important;border-top:1px solid #bbb;break-inside:avoid}details{display:none}.headrow{break-after:avoid}.change{break-inside:avoid}}
+#s0:checked~nav label[for="s0"]{background:#d3ede4;color:#005f50;border-color:#90c9b5}#s0:checked~nav label[for="s0"] i{opacity:1}#s0:focus-visible~nav label[for="s0"]{outline:3px solid #208078}#s0:checked~.scene.s0{display:block}
+#s1:checked~nav label[for="s1"]{background:#d3ede4;color:#005f50;border-color:#90c9b5}#s1:checked~nav label[for="s1"] i{opacity:1}#s1:focus-visible~nav label[for="s1"]{outline:3px solid #208078}#s1:checked~.scene.s1{display:block}
+#s2:checked~nav label[for="s2"]{background:#d3ede4;color:#005f50;border-color:#90c9b5}#s2:checked~nav label[for="s2"] i{opacity:1}#s2:focus-visible~nav label[for="s2"]{outline:3px solid #208078}#s2:checked~.scene.s2{display:block}
+#s3:checked~nav label[for="s3"]{background:#d3ede4;color:#005f50;border-color:#90c9b5}#s3:checked~nav label[for="s3"] i{opacity:1}#s3:focus-visible~nav label[for="s3"]{outline:3px solid #208078}#s3:checked~.scene.s3{display:block}
+#s4:checked~nav label[for="s4"]{background:#d3ede4;color:#005f50;border-color:#90c9b5}#s4:checked~nav label[for="s4"] i{opacity:1}#s4:focus-visible~nav label[for="s4"]{outline:3px solid #208078}#s4:checked~.scene.s4{display:block}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="9" fill="#112c36"/><path d="M8 10H23M8 17H18M8 24H13" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/><path d="M18 22L22 26L29 15" stroke="#b5f694" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>DISPATCH LAB　／　派单实验室</div><div>杨凯迪（Cody）　·　2026-12-23　·　离线实验</div></header>
+<main>
+<div class="lead">
+<h1>三项测试全过，<wbr>空队列为什么还会报错？</h1>
+<p>最后一张工单归档后，点一下“下一张”。看板已经空了，程序仍在找最早的任务。<br>我先给旧代码补上两种输入，再用同一组五项检查验收修复。</p>
+</div>
+<div class="rail"><section><b><small>01 &nbsp;</small>原有三项检查</b><div class="score">3<em> / 3</em><span>全部通过</span></div><div class="desc">旧版派单函数 &nbsp;·&nbsp; exit 0</div></section><section><b><small>02 &nbsp;</small>只增加两个用例</b><div class="score">3<em> / 5</em><span>2 项报错</span></div><div class="desc">派单函数保持不变 &nbsp;·&nbsp; exit 1</div></section><section><b><small>03 &nbsp;</small>修复后原样复跑</b><div class="score">5<em> / 5</em><span>全部通过</span></div><div class="desc">只改空候选处理 &nbsp;·&nbsp; exit 0</div></section></div>
+<div class="headrow"><h2>换一组输入，看看哪里出了错</h2><span class="dim">选择场景，对照同一次复跑的前后结果</span></div>
+<div class="lab" role="group" aria-label="五个测试场景"><input type="radio" name="focus" id="s0" aria-label="先到先派"><input type="radio" name="focus" id="s1" aria-label="优先看板"><input type="radio" name="focus" id="s2" aria-label="跳过归档"><input type="radio" name="focus" id="s3" aria-label="全部已归档" checked><input type="radio" name="focus" id="s4" aria-label="任务列表为空">
+<nav aria-label="切换用例"><label for="s0"><span>01</span><b>先到先派</b><i>→</i></label><label for="s1"><span>02</span><b>优先看板</b><i>→</i></label><label for="s2"><span>03</span><b>跳过归档</b><i>→</i></label><label for="s3"><span>04</span><b>全部已归档</b><em>新增</em><i>→</i></label><label for="s4"><span>05</span><b>任务列表为空</b><em>新增</em><i>→</i></label></nav><section class="scene s0"><div class="flex"><h3>先到先派</h3><span class="tag">oldest</span></div><p class="copy">T01 在 09:00 创建。T02 晚到五分钟，优先级更高。派单只看创建时间，第一张应选 T01。</p><div class="flow">输入 <b>[T01, T02]</b><i>→</i>未归档 <b>[T01, T02]</b></div><div class="pair"><div class=""><small>修复前 · PASS</small><strong>T01</strong></div><div><small>修复后 · PASS</small><strong>T01</strong></div></div><p class="note">从列表末尾取值会派错。补充测试调换了输入顺序，仍应选 T01。</p></section><section class="scene s1"><div class="flex"><h3>优先看板</h3><span class="tag">priority</span></div><p class="copy">同样是 T01 和 T02，这次看第一行显示什么。T02 优先级为 9，T01 只有 1，看板应把 T02 排在前面。</p><div class="flow">输入 <b>[T01, T02]</b><i>→</i>未归档 <b>[T01, T02]</b></div><div class="pair"><div class=""><small>修复前 · PASS</small><strong>T02</strong></div><div><small>修复后 · PASS</small><strong>T02</strong></div></div><p class="note">这里检查的是看板第一项。即使看板首项是 T02，下一张仍派 T01。</p></section><section class="scene s2"><div class="flex"><h3>跳过归档</h3><span class="tag">archive</span></div><p class="copy">T00 在 08:50 创建，但已归档。它被过滤后还剩一张 T01，可以正常派发。</p><div class="flow">输入 <b>[T00, T01]</b><i>→</i>未归档 <b>[T01]</b></div><div class="pair"><div class=""><small>修复前 · PASS</small><strong>T01</strong></div><div><small>修复后 · PASS</small><strong>T01</strong></div></div><p class="note">这条原测试只覆盖“归档后还有单”，没有触发空集合。</p></section><section class="scene s3"><div class="flex"><h3>全部已归档</h3><span class="tag">all_archived</span></div><p class="copy">只剩一张已归档的 T00。输入列表有内容，过滤之后却没有任何候选。此时取最早的一张会发生什么？</p><div class="flow">输入 <b>[T00]</b><i>→</i>未归档 <b>[]</b></div><div class="pair"><div class="bad"><small>修复前 · ERROR</small><strong>ValueError</strong></div><div><small>修复后 · PASS</small><strong>None</strong></div></div><p class="note"><code>min() arg is an empty sequence</code><br>修复后返回 None，调用方显示“暂无可派任务”。</p></section><section class="scene s4"><div class="flex"><h3>任务列表为空</h3><span class="tag">empty</span></div><p class="copy">新建的列表里从未放过工单。即使没有发生归档，也能走到和上一个场景相同的空集合分支。</p><div class="flow">输入 <b>[]</b><i>→</i>未归档 <b>[]</b></div><div class="pair"><div class="bad"><small>修复前 · ERROR</small><strong>ValueError</strong></div><div><small>修复后 · PASS</small><strong>None</strong></div></div><p class="note"><code>min() arg is an empty sequence</code><br>原始输入和过滤结果都为空。与全归档分别保留测试，防止遗漏入口。</p></section>
+</div>
+<p class="footnote">T00　08:50，已归档　 ·　 T01　09:00，普通　 ·　 T02　09:05，紧急。工单均为虚构。展示的数据来自下方运行日志。</p>
+<section class="change"><h2>只改一行，明确没有任务时返回什么</h2>
+<pre>− return min(active(rows), key=lambda r: r.created)</pre>
+<pre>+ return min(active(rows), key=lambda r: r.created, default=None)</pre>
+<p><code>active(rows)</code> 过滤掉归档任务。若还有候选，照常取最早的。候选为空时，<code>default=None</code> 让调用方先显示“暂无可派任务”，避免对空结果读取 <code>.id</code>。这是本次实验新增的约定。</p></section>
+<div class="headrow"><h2>亲手复跑</h2><code class="cmd">python reproduce.py</code></div>
+<p>解压后，在项目根目录运行右侧命令。脚本把本轮日志和验收记录写进 <code>runs/</code>。<br>第二阶段应返回 <code>1</code>，说明旧版没通过新增检查。三个阶段与六项补充检查都符合预期，外层脚本才会返回 <code>0</code>。</p>
+<div class="headrow"><h2>本次实测日志</h2><span class="dim">Windows · Python 3.11.9 · 展开查看测试名称和异常堆栈</span></div>
+<details><summary><span>exit 0</span>01　原有三项检查</summary><pre>$ python -E -B -S -X utf8 -X pycache_prefix=runs/20261223T092216-020514Z/.pycache check.py before original
+version=before suite=original selector=before.dispatch.next_task
+test_oldest (test_dispatch.DispatchTests.test_oldest) ... ok
+RESULT {"actual": "T01", "case": "oldest", "expected": "T01", "inputs": ["T01", "T02"], "status": "PASS"}
+test_priority (test_dispatch.DispatchTests.test_priority) ... ok
+RESULT {"actual": "T02", "case": "priority", "expected": "T02", "inputs": ["T01", "T02"], "status": "PASS"}
+test_archive (test_dispatch.DispatchTests.test_archive) ... ok
+RESULT {"actual": "T01", "case": "archive", "expected": "T01", "inputs": ["T00", "T01"], "status": "PASS"}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+
+exit=0
+</pre></details><details><summary><span>exit 1</span>02　只增加两个用例</summary><pre>$ python -E -B -S -X utf8 -X pycache_prefix=runs/20261223T092216-020514Z/.pycache check.py before extended
+version=before suite=extended selector=before.dispatch.next_task
+test_oldest (test_dispatch.DispatchTests.test_oldest) ... ok
+RESULT {"actual": "T01", "case": "oldest", "expected": "T01", "inputs": ["T01", "T02"], "status": "PASS"}
+test_priority (test_dispatch.DispatchTests.test_priority) ... ok
+RESULT {"actual": "T02", "case": "priority", "expected": "T02", "inputs": ["T01", "T02"], "status": "PASS"}
+test_archive (test_dispatch.DispatchTests.test_archive) ... ok
+RESULT {"actual": "T01", "case": "archive", "expected": "T01", "inputs": ["T00", "T01"], "status": "PASS"}
+test_all_archived (test_dispatch.DispatchTests.test_all_archived) ... ERROR
+RESULT {"actual": "ValueError", "case": "all_archived", "expected": null, "inputs": ["T00"], "message": "min() arg is an empty sequence", "status": "ERROR"}
+test_empty (test_dispatch.DispatchTests.test_empty) ... ERROR
+RESULT {"actual": "ValueError", "case": "empty", "expected": null, "inputs": [], "message": "min() arg is an empty sequence", "status": "ERROR"}
+
+======================================================================
+ERROR: test_all_archived (test_dispatch.DispatchTests.test_all_archived)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\test_dispatch.py", line 44, in test_all_archived
+    self.check_next(None)
+  File ".\test_dispatch.py", line 25, in check_next
+    chosen = self.select(self.rows)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File ".\before\dispatch.py", line 4, in next_task
+    return min(active(rows), key=lambda r: r.created)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() arg is an empty sequence
+
+======================================================================
+ERROR: test_empty (test_dispatch.DispatchTests.test_empty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\test_dispatch.py", line 47, in test_empty
+    self.check_next(None)
+  File ".\test_dispatch.py", line 25, in check_next
+    chosen = self.select(self.rows)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File ".\before\dispatch.py", line 4, in next_task
+    return min(active(rows), key=lambda r: r.created)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() arg is an empty sequence
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (errors=2)
+
+exit=1
+</pre></details><details><summary><span>exit 0</span>03　修复后原样复跑</summary><pre>$ python -E -B -S -X utf8 -X pycache_prefix=runs/20261223T092216-020514Z/.pycache check.py after extended
+version=after suite=extended selector=dispatch.next_task
+test_oldest (test_dispatch.DispatchTests.test_oldest) ... ok
+RESULT {"actual": "T01", "case": "oldest", "expected": "T01", "inputs": ["T01", "T02"], "status": "PASS"}
+test_priority (test_dispatch.DispatchTests.test_priority) ... ok
+RESULT {"actual": "T02", "case": "priority", "expected": "T02", "inputs": ["T01", "T02"], "status": "PASS"}
+test_archive (test_dispatch.DispatchTests.test_archive) ... ok
+RESULT {"actual": "T01", "case": "archive", "expected": "T01", "inputs": ["T00", "T01"], "status": "PASS"}
+test_all_archived (test_dispatch.DispatchTests.test_all_archived) ... ok
+RESULT {"actual": null, "case": "all_archived", "expected": null, "inputs": ["T00"], "status": "PASS"}
+test_empty (test_dispatch.DispatchTests.test_empty) ... ok
+RESULT {"actual": null, "case": "empty", "expected": null, "inputs": [], "status": "PASS"}
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+
+exit=0
+</pre></details><details><summary><span>exit 0</span>04　调用方与补充检查</summary><pre>$ python -E -B -S -X utf8 -X pycache_prefix=runs/20261223T092216-020514Z/.pycache -m unittest -v test_usage
+test_caller_handles_no_selection (test_usage.UsageTests.test_caller_handles_no_selection) ... ok
+test_caller_with_a_task (test_usage.UsageTests.test_caller_with_a_task) ... ok
+test_multiple_archived (test_usage.UsageTests.test_multiple_archived) ... ok
+test_query_does_not_reorder_the_input (test_usage.UsageTests.test_query_does_not_reorder_the_input) ... ok
+test_reversed_order (test_usage.UsageTests.test_reversed_order) ... ok
+test_wrong_data_is_not_silenced (test_usage.UsageTests.test_wrong_data_is_not_silenced) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
+
+exit=0
+</pre></details>
+</main>
+<footer><div><strong>杨凯迪（Cody）</strong><br>深圳市千帆共创科技有限公司 CTO、TEAM AGENT 项目负责人</div><div>仅验证本地选取与显示逻辑<br>不涉及真实派单、生产系统或并发抢单</div></footer>
+</body></html>
