@@ -6,7 +6,7 @@
 
 我把[多分支派单实验](https://github.com/ykd0926/ai-code-handoff-acceptance-kit/blob/20374923f8189dee462ad69b240e3b0be55d5304/merge_demo.py#L28-L52)里已经通过三项测试的版本拿出来，原样保留它的过滤、排序和派单函数。先只改测试，复现两次报错，再改一行代码，用同样的输入验收。
 
-[打开交互演示](preview.html)（下载后本地打开） · [看验收记录](evidence/acceptance.md) · [看两个异常的堆栈](evidence/02-boundaries.log)
+[**在线交互演示**](https://ykd0926.github.io/dispatch-lab/) · [下载完整项目 ZIP](https://github.com/ykd0926/dispatch-lab/archive/refs/heads/main.zip)（解压后可离线打开 `preview.html`） · [看验收记录](evidence/acceptance.md) · [看两个异常的堆栈](evidence/02-boundaries.log)
 
 ## 一条命令复现
 
@@ -123,4 +123,4 @@ python -m unittest -v
 
 本项目使用虚构数据，展示单机内存中的查询、选取与结果展示。它不改变工单状态，不连接生产系统，也不验证多人抢单、锁、重试、跨日时间或真实 AI Agent。没有可派任务时返回 `None` 是本次新增的教学约定。代码和文稿使用了 AI 辅助。
 
-[持续集成配置](.github/workflows/verify.yml)会在 GitHub Actions 中运行复现和常规回归，并归档各次日志。当前附带的是本地运行记录。许可文本见 [MIT License](LICENSE)。
+[持续集成配置](.github/workflows/verify.yml)会在 GitHub Actions 中运行复现和常规回归，并归档各次日志。[查看各环境的运行结果](https://github.com/ykd0926/dispatch-lab/actions/workflows/verify.yml)。仓库中附带的样本是本地运行记录。许可文本见 [MIT License](LICENSE)。
